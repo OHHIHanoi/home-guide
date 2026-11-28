@@ -4,7 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QR Code · Home Guide</title>
-  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- Hiển thị logo khi chia sẻ link hoặc quét QR -->
+  <meta property="og:title" content="Home Guide">
+  <meta property="og:description" content="Quét mã QR để truy cập hướng dẫn">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ohhihanoi.github.io/home-guide/">
+  <meta property="og:image" content="https://ohhihanoi.github.io/home-guide/assets/logo.png">
+  <link rel="icon" type="image/png" href="https://ohhihanoi.github.io/home-guide/assets/logo.png">
+
   <style>
     * { box-sizing: border-box; }
 
@@ -35,6 +43,7 @@
     p { margin: 0 0 24px; color: #64748b; line-height: 1.5; }
 
     .qr-frame {
+      position: relative;
       width: 100%;
       max-width: 348px;
       margin: 0 auto;
@@ -45,7 +54,31 @@
     }
 
     #qrcode { width: 100%; aspect-ratio: 1; }
-    #qrcode canvas { width: 100%; height: auto; display: block; }
+    #qrcode img, #qrcode canvas { width: 100%; height: auto; }
+
+    .qr-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 18%;
+      aspect-ratio: 1;
+      padding: 6px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+    }
+
+    .site-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #475569;
+      font-size: 13px;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .site-link:hover { text-decoration: underline; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
@@ -55,43 +88,16 @@
     <p>Quét mã QR để truy cập hướng dẫn</p>
     <div class="qr-frame" aria-label="Mã QR truy cập Home Guide">
       <div id="qrcode"></div>
+      <img class="qr-logo" src="assets/logo.png" alt="Logo Home Guide">
     </div>
   </main>
-
   <script>
-    const qrContainer = document.getElementById("qrcode");
-    const size = 300;
-    const logoSrc = "assets/logo.png";
-
-    new QRCode(qrContainer, {
+    new QRCode(document.getElementById("qrcode"), {
       text: "https://ohhihanoi.github.io/home-guide/",
-      width: size,
-      height: size,
+      width: 300,
+      height: 300,
       correctLevel: QRCode.CorrectLevel.H
     });
-
-    // Ẩn img phụ của qrcodejs (nếu có) và vẽ logo trực tiếp lên canvas
-    const qrImg = qrContainer.querySelector("img");
-    const qrCanvas = qrContainer.querySelector("canvas");
-    if (qrImg) qrImg.style.display = "none";
-
-    if (qrCanvas) {
-      const ctx = qrCanvas.getContext("2d");
-      const logo = new Image();
-      logo.crossOrigin = "anonymous";
-      logo.onload = () => {
-        const logoSize = size * 0.18;
-        const pad = 6;
-        const boxSize = logoSize + pad * 2;
-        const x = (size - boxSize) / 2;
-        const y = (size - boxSize) / 2;
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(x, y, boxSize, boxSize);
-        ctx.drawImage(logo, x + pad, y + pad, logoSize, logoSize);
-      };
-      logo.src = logoSrc;
-    }
   </script>
 </body>
 </html>
